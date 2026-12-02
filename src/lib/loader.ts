@@ -12,8 +12,8 @@ export async function loadCommands(dir: string): Promise<Collection<string, BotC
   const commandsPath = path.join(__dirname, "..", dir);
   
   // Read all files in the directory
-  const commandFiles = fs.readdirSync(commandsPath).filter(file => 
-    file.endsWith(".js")
+  const commandFiles = fs.readdirSync(commandsPath).filter(file =>
+    file.endsWith(".js") || file.endsWith(".ts")
   );
 
   for (const file of commandFiles) {
@@ -37,7 +37,9 @@ export async function loadCommands(dir: string): Promise<Collection<string, BotC
 
 export async function loadEvents(client: Client, dir: string): Promise<void> {
   const eventsPath = path.join(__dirname, "..", dir);
-  const eventFiles = fs.readdirSync(eventsPath).filter(file => file.endsWith(".js"));
+  const eventFiles = fs.readdirSync(eventsPath).filter(file =>
+    file.endsWith(".js") || file.endsWith(".ts")
+  );
 
 
   for (const file of eventFiles) {

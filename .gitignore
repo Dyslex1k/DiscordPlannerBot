@@ -3,4 +3,5 @@ build
 dist
 npm-debug.log
 .env
+*.sqlite
 .DS_Store

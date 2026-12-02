@@ -1,8 +1,14 @@
+import "dotenv/config";
 import { REST, Routes } from "discord.js";
-import { ping } from "./commands/ping";
-import { hello } from "./commands/hello";
+import { getAvailability } from "./commands/getAvailability.js";
+import { ping } from "./commands/ping.js";
+import { setAvailability } from "./commands/setAvailability.js";
 
-const commands = [ping.data.toJSON(), hello.data.toJSON()];
+const commands = [
+  ping.data.toJSON(),
+  setAvailability.data.toJSON(),
+  getAvailability.data.toJSON(),
+];
 const rest = new REST({ version: "10" }).setToken(process.env.DISCORD_TOKEN!);
 
 (async () => {
